@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="EqaApi.Tests/EqaApi.Tests.csproj" Id="ebdc656a-31b4-483b-972a-b875b59b7b31" />
+  <Project Path="EqaApi/EqaApi.csproj" Id="745f0f33-b596-409b-9e4e-029593e51079" />
+</Solution>
