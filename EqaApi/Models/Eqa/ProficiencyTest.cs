@@ -30,8 +30,8 @@ namespace EqaApi.Models.Eqa
     public class AssessmentReference
     {
         public string Id { get; set; }
-        public string ProficiencyTaskId { get; set; }
-        public string RunLetter { get; set; }
+        public bool IsNeqasTask { get; set; }
+        public string TaskCode { get; set; }
 
         public Link Link { get; set; }
     }

@@ -1,4 +1,5 @@
-﻿using EqaApi.Models.Eqa;
+﻿using EqaApi.Controllers.Helpers;
+using EqaApi.Models.Eqa;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -13,18 +14,13 @@ namespace EqaApi.Controllers
     {
         private readonly HttpClient _httpClient;
         private readonly string _baseAddress = "https://online-assessment-api-dev.eqa-solutions.co.uk";
-        private readonly TokenProvider _tokenProvider;
-
         public ProficiencyTestsController()
         {
-            _httpClient = new HttpClient() { BaseAddress = new Uri(_baseAddress) };
-            _tokenProvider = TokenProvider.Instance;
+            _httpClient = new HttpClient(new EqaTokenHandler()) { BaseAddress = new Uri(_baseAddress) };
         }
 
         public async Task<IEnumerable<string>> Get()
         {
-            var token = await _tokenProvider.GetTokenAsync();
-            _httpClient.DefaultRequestHeaders.Authorization = new System.Net.Http.Headers.AuthenticationHeaderValue("Bearer", token);
 
             var AssessmentRunController = new AssesmentRunsController();
             var profficiencyTestIds = await AssessmentRunController.Get();
@@ -43,8 +39,6 @@ namespace EqaApi.Controllers
         }
         public async Task<string> Get(string id)
         {
-            var token = await _tokenProvider.GetTokenAsync();
-            _httpClient.DefaultRequestHeaders.Authorization = new System.Net.Http.Headers.AuthenticationHeaderValue("Bearer", token);
 
             var res = await _httpClient.GetAsync($"api/proficiency-tests/{id}");
             res.EnsureSuccessStatusCode();

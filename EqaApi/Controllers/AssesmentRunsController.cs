@@ -1,4 +1,5 @@
-﻿using EqaApi.Models;
+﻿using EqaApi.Controllers.Helpers;
+using EqaApi.Models;
 using EqaApi.Models.Eqa;
 using Newtonsoft.Json;
 using System;
@@ -16,17 +17,13 @@ namespace EqaApi.Controllers
 
         private readonly HttpClient _httpClient;
         private readonly string _baseAddress = "https://online-assessment-api-dev.eqa-solutions.co.uk";
-        private readonly TokenProvider _tokenProvider;
         public AssesmentRunsController()
         {
-            _httpClient = new HttpClient() { BaseAddress = new Uri(_baseAddress) };
-            _tokenProvider = TokenProvider.Instance;
+            _httpClient = new HttpClient(new EqaTokenHandler()) { BaseAddress = new Uri(_baseAddress) };
         }
 
         public async Task<IEnumerable<string>> Get()
         {
-            var token = await _tokenProvider.GetTokenAsync();
-            _httpClient.DefaultRequestHeaders.Authorization = new System.Net.Http.Headers.AuthenticationHeaderValue("Bearer", token);
 
             HttpResponseMessage response = await _httpClient.GetAsync("/api/assessment-runs/latest");
             response.EnsureSuccessStatusCode();
